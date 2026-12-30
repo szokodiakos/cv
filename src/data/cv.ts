@@ -111,7 +111,7 @@ export const projects: Project[] = [
   },
   {
     title: "Product data and payments",
-    focus: "Backend, Kafka",
+    focus: "Full-stack, Kafka, TypeScript, Node.js, Spring, and React",
     text: "Laid the foundations for Kafka-based streaming of product and inventory data, replacing day-long batch runs. Later wired third-party payment providers into a checkout API.",
   },
 ]
