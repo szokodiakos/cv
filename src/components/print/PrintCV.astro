@@ -2,6 +2,7 @@
 import { Image } from "astro:assets"
 import portrait from "../../assets/profile.png"
 import {
+  certificates,
   community,
   education,
   languages,
@@ -12,7 +13,7 @@ import {
   reaktor,
   technologies,
 } from "../../data/cv"
-import { formatRange, formatYears } from "../../lib/format"
+import { formatMonth, formatRange, formatYears } from "../../lib/format"
 import LinkText from "../LinkText.astro"
 ---
 
@@ -122,6 +123,19 @@ import LinkText from "../LinkText.astro"
           `${education.degrees.map((d) => `${d.degree} (${formatYears(d.start, d.end)})`).join(" and ")}, ${education.school}. ${education.note}`
         }
       </p>
+    </div>
+  </section>
+
+  <section class="pcv__row">
+    <h2 class="pcv__label">Certificates</h2>
+    <div class="pcv__body">
+      {
+        certificates.map((item) => (
+          <p>
+            {item.title}, {item.issuer} ({formatMonth(item.date)})
+          </p>
+        ))
+      }
     </div>
   </section>
 
@@ -283,8 +297,8 @@ import LinkText from "../LinkText.astro"
 
   .pcv__tech {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 2mm 5mm;
+    grid-template-columns: 1fr 1.05fr 1.35fr 0.8fr 1.1fr;
+    gap: 2mm 4mm;
     margin-top: 1.2mm !important;
     padding-top: 2.2mm;
     border-top: 0.6pt solid var(--hairline);
@@ -315,6 +329,11 @@ import LinkText from "../LinkText.astro"
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 2.4mm 6mm;
+  }
+
+  /* With an odd number of projects, the last one spans both columns. */
+  .pcv__projects > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .pcv__grid {

@@ -22,6 +22,11 @@ const parse = (ym: YearMonth) => {
 
 export const startYear = (ym: YearMonth) => parse(ym).year
 
+export const formatMonth = (ym: YearMonth) => {
+  const { year, month } = parse(ym)
+  return `${month} ${year}`
+}
+
 export const formatRange = (start: YearMonth, end?: YearMonth) => {
   const s = parse(start)
   if (!end) return `${s.month} ${s.year} – present`

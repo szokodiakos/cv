@@ -43,9 +43,9 @@ export const profile = {
   // The work itself lives under Experience; the intro is about how I work.
   intro: [
     "I am a pragmatic full-stack developer with a soft spot for software quality: clean code, solid design patterns, thorough testing, and thoughtful UX. I am fluent in TypeScript, Node.js, and React, and a polyglot at heart, so I let the problem pick the tool.",
-    "I put the team first, building trust, joy, and great collaboration with a warm, lighthearted atmosphere and a steady supply of jokes.",
+    "I put the team first, building trust, joy, and great collaboration with a warm, lighthearted atmosphere and a steady supply of jokes. I also help teams adopt AI practices day to day.",
   ],
-  updated: "October 2026",
+  updated: "December 2026",
 }
 
 export const links: Link[] = [
@@ -79,6 +79,11 @@ export const reaktor: Employer = {
 
 // Most recent first. No clients, industries, product names, or dates.
 export const projects: Project[] = [
+  {
+    title: "AI CV feedback tool",
+    focus: "Full-stack, Next.js and LLMs",
+    text: "Developed and maintained an internal web app that uses language models to give people feedback on their CVs.",
+  },
   {
     title: "Merchant ad activation",
     focus: "Backend, Kotlin",
@@ -119,6 +124,7 @@ export const technologies: TechGroup[] = [
     items: ["Node.js", "Spring", "Kafka", "PostgreSQL", "GraphQL"],
   },
   { name: "Cloud", items: ["AWS", "Kubernetes"] },
+  { name: "AI", items: ["Claude", "MCP"] },
 ]
 
 export const previous: Employer[] = [
@@ -197,6 +203,15 @@ export const education = {
   ],
   note: "Theses on data visualization and reusable user interfaces.",
 }
+
+// Newest first.
+export const certificates = [
+  {
+    title: "Claude Certified Architect – Foundations",
+    issuer: "Anthropic",
+    date: "2026-11" as YearMonth,
+  },
+]
 
 export const languages = [
   { language: "Hungarian", level: "Native" },

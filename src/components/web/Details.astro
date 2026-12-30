@@ -1,7 +1,7 @@
 ---
 import Section from "./Section.astro"
-import { community, education, languages } from "../../data/cv"
-import { formatYears } from "../../lib/format"
+import { certificates, community, education, languages } from "../../data/cv"
+import { formatMonth, formatYears } from "../../lib/format"
 ---
 
 <Section id="community" label="Beyond client work">
@@ -30,6 +30,21 @@ import { formatYears } from "../../lib/format"
     }
     <p class="item__text meta">{education.note}</p>
   </div>
+</Section>
+
+<Section id="certificates" label="Certificates">
+  <ul class="items">
+    {
+      certificates.map((item) => (
+        <li class="item">
+          <h3 class="item__title">{item.title}</h3>
+          <p class="meta">
+            {item.issuer}, {formatMonth(item.date)}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
 </Section>
 
 <Section id="languages" label="Languages">
